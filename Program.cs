@@ -85,8 +85,8 @@ class Program
                 {
                     terkep[y, x] = 3;
                 }
-
-                utolsoUzenet = "Üres mező.";
+                string szomszedJelzes = KeresomuszerSzomszedok(terkep, y, x);
+                utolsoUzenet = $"Üres mező.\n{szomszedJelzes}";
             }
         }
     }
@@ -176,5 +176,41 @@ class Program
         }
 
         Console.WriteLine(". érintetlen   o mellélövés   X találat");
+    }
+    static string KeresomuszerSzomszedok(int[,] terkep, int y, int x)
+    {
+        int sorok = terkep.GetLength(0);
+        int oszlopok = terkep.GetLength(1);
+
+        (int dy, int dx, string irany)[] iranyok =
+        {
+            (-1,  0, "északra"),
+            (-1,  1, "északkeletre"),
+            ( 0,  1, "keletre"),
+            ( 1,  1, "délkeletre"),
+            ( 1,  0, "délre"),
+            ( 1, -1, "délnyugatra"),
+            ( 0, -1, "nyugatra"),
+            (-1, -1, "északnyugatra")
+        };
+
+        string eredmeny = "";
+
+        foreach (var (dy, dx, irany) in iranyok)
+        {
+            int celY = y + dy;
+            int celX = x + dx;
+
+            if (celY >= 0 && celY < sorok && celX >= 0 && celX < oszlopok)
+            {
+                if (terkep[celY, celX] == 1)
+                {
+                    if (eredmeny.Length > 0) eredmeny += "\n";
+                    eredmeny += $"Akna {irany}.";
+                }
+            }
+        }
+
+        return eredmeny.Length == 0 ? "A vizsgált mezőkön nincs akna." : eredmeny;
     }
 }
